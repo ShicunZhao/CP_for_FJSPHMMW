@@ -41,7 +41,7 @@ All `.txt` files in both instance folders share the same format parsed by `Data_
 ### 1. `small-scale instance in Sec5.3/` (13 instances)
 - Contains `Problem_01.txt` to `Problem_13.txt` (corresponding to `J2M2W2` through `J5M4W4` in Section 5.3 of the manuscript and Section S.3 of the Supplementary Material).
 - Power parameters: $E_k^O = 4$, $E_k^I = 1$ for every machine $k$.
-- Weighted-sum directions: $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, $(0.5,0.5,0)$, $(0.5,0,0.5)$, $(0,0.5,0.5)$, and $(1/3,1/3,1/3)$, with zero components augmented by $\epsilon = 10^{-6}$ in CP Optimizer to exclude weakly Pareto-optimal solutions.
+- Weighted-sum directions: $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, $(0.5,0.5,0)$, $(0.5,0,0.5)$, $(0,0.5,0.5)$, and $(1/3,1/3,1/3)$, with zero components augmented by $\epsilon = 10^{-8}$ in CP Optimizer to exclude weakly Pareto-optimal solutions.
 
 ### 2. `instance for MK DP/` (28 instances)
 - Contains `Problem_01.txt` to `Problem_28.txt`, corresponding to the 10 adapted Brandimarte instances (`Mk01`–`Mk10`, `Problem_01`–`Problem_10`) and 18 adapted Dauzere-Peres and Paulli instances (`DP01`–`DP18`, `Problem_11`–`Problem_28`).
@@ -86,6 +86,6 @@ settings.Workers = 10;
 settings.RandomSeed = 1;
 settings.ProcessingPower = 4 * ones(1, M);
 settings.IdlePower = ones(1, M);
-weights = [1, 1e-6, 1e-6];
+weights = [1, 1e-8, 1e-8];
 out = Solve_One_Case_CP(N, M, H, W, Time, delta, min(3, W), weights, settings);
 ```
